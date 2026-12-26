@@ -13,26 +13,25 @@ import java.util.concurrent.atomic.AtomicInteger;
  *
  * @author Usuario
  */
-public class ClientRegistery {
-    private List<ClientInfo> clientInfo;
-    private static final AtomicInteger contador = new AtomicInteger(0);
+public class ClientRegistry {
+    private List<ClientInfo> clientInfo = new ArrayList<>();
 
-    public ClientRegistery() {
+
+    public ClientRegistry() {
     }
     
     
     public synchronized void registrarClient(ClientInfo info){
         clientInfo.add(info);
-        contador.incrementAndGet();
     }
     
     public synchronized void eliminarClient(ClientInfo info){
         clientInfo.remove(info);
-        contador.decrementAndGet();
+
     }
     
     public synchronized int getTotalClients(){
-        return contador.get();
+        return clientInfo.size();
     }
     
     public synchronized List<ClientInfo> obtenirCopiaClients(){
